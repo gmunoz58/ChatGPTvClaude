@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Business Analyst Portfolio - Project Charter</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 50%, #1a2332 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0a4d68 0%, #088395 100%);
+            color: white;
+            padding: 50px 40px;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+            font-weight: 400;
+        }
+        
+        .nav-container {
+            background: #ffffff;
+            border-bottom: 1px solid #e1e8ed;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        
+        .nav-menu {
+            display: flex;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0 20px;
+            gap: 5px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .nav-menu::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .nav-menu::-webkit-scrollbar-track {
+            background: #f1f3f5;
+        }
+        
+        .nav-menu::-webkit-scrollbar-thumb {
+            background: #0891b2;
+            border-radius: 3px;
+        }
+        
+        .nav-menu::-webkit-scrollbar-thumb:hover {
+            background: #0e7490;
+        }
+        
+        .nav-item {
+            padding: 16px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            font-size: 14px;
+            color: #64748b;
+        }
+        
+        .nav-item:hover {
+            background: #f0f9ff;
+            color: #0891b2;
+        }
+        
+        .nav-item.active {
+            border-bottom-color: #0891b2;
+            color: #0891b2;
+            background: #ecfeff;
+        }
+        
+        .content {
+            padding: 40px;
+            background: #f8fafb;
+        }
+        
+        .student-info {
+            background: linear-gradient(135deg, #0a4d68 0%, #088395 100%);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 24px rgba(8, 131, 149, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .student-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .student-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-30%, 30%);
+        }
+        
+        .student-info-header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .student-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #0a4d68;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+        
+        .student-info h3 {
+            color: #ffffff;
+            font-size: 28px;
+            margin: 0;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .info-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+        
+        .info-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            background: rgba(255, 255, 255, 1);
+        }
+        
+        .info-label {
+            font-weight: 700;
+            color: #0891b2;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .info-label::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background: #0891b2;
+            border-radius: 50%;
+        }
+        
+        .info-value {
+            font-size: 18px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e0e7ed;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            padding: 22px 30px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            border-left: 4px solid #0891b2;
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .section-title {
+            color: #0a4d68;
+            font-size: 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .toggle-icon {
+            width: 24px;
+            height: 24px;
+            transition: transform 0.3s ease;
+            color: #0891b2;
+        }
+        
+        .section.collapsed .toggle-icon {
+            transform: rotate(-90deg);
+        }
+        
+        .section-content {
+            padding: 30px;
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .section.collapsed .section-content {
+            display: none;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .content-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 15px 0;
+            line-height: 1.8;
+            border-left: 4px solid #3498db;
+        }
+        
+        .content-box h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .content-box h4 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .content-box p {
+            color: #5a6c7d;
+            margin-bottom: 12px;
+        }
+        
+        .content-box ul {
+            margin-left: 20px;
+            color: #5a6c7d;
+        }
+        
+        .content-box li {
+            margin-bottom: 8px;
+        }
+        
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+        
+        .scope-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 25px;
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .scope-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+        
+        .scope-card.in-scope {
+            border-left-color: #27ae60;
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+        }
+        
+        .scope-card.roadmap {
+            border-left-color: #3498db;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .scope-card.out-scope {
+            border-left-color: #e74c3c;
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+        }
+        
+        .scope-card h4 {
+            margin-bottom: 15px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .scope-card ul {
+            margin-left: 20px;
+            color: #5a6c7d;
+        }
+        
+        .scope-card li {
+            margin-bottom: 10px;
+        }
+        
+        .stakeholder-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+        
+        .stakeholder-table th {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stakeholder-table td {
+            padding: 16px;
+            border-bottom: 1px solid #e1e8ed;
+            font-size: 14px;
+            background: white;
+            color: #5a6c7d;
+        }
+        
+        .stakeholder-table tr:hover td {
+            background: #f8f9fa;
+        }
+        
+        .stakeholder-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .grid-placeholder {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .grid-placeholder h3 {
+            color: #0a4d68;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        .grid-placeholder p {
+            color: #475569;
+            font-style: italic;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 26px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 18px;
+            }
+            
+            .info-grid, .scope-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                padding: 0 10px;
+            }
+            
+            .nav-item {
+                padding: 14px 16px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Professional Business Analyst Portfolio</h1>
+            <p>Project Charter - Managing IT Projects Course</p>
+        </div>
+        
+        <div class="nav-container">
+            <div class="nav-menu">
+                <div class="nav-item active" onclick="scrollToSection('student-info')">Student Info</div>
+                <div class="nav-item" onclick="scrollToSection('section-1')">Project Title</div>
+                <div class="nav-item" onclick="scrollToSection('section-2')">Vision & Strategy</div>
+                <div class="nav-item" onclick="scrollToSection('section-3')">Business Case</div>
+                <div class="nav-item" onclick="scrollToSection('section-4')">Scope</div>
+                <div class="nav-item" onclick="scrollToSection('section-5')">Stakeholders</div>
+                <div class="nav-item" onclick="scrollToSection('section-6')">Deliverables</div>
+                <div class="nav-item" onclick="scrollToSection('section-7')">Budget</div>
+                <div class="nav-item" onclick="scrollToSection('section-8')">Future Updates</div>
+                <div class="nav-item" onclick="scrollToSection('section-9')">Methodology</div>
+                <div class="nav-item" onclick="scrollToSection('section-10')">Tools</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div id="student-info" class="student-info">
+                <h3>Student Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Student Name</div>
+                        <div class="info-value">Giovanni Muñoz</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Course</div>
+                        <div class="info-value">Managing IT Projects</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Semester</div>
+                        <div class="info-value">Fall 2025</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-1" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">📋 1. Project Title & Description</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="content-box">
+                        <h3>Project Title: Professional Business Analyst Portfolio</h3>
+                        <p>Develop a Professional Business Analyst Portfolio that showcases technical, analytical, and communication skills for career readiness. The portfolio will include a polished resume, LinkedIn profile, GitHub/personal website, and sample projects such as SQL, Python, and an elevator pitch video. This project solves the challenge of standing out in a competitive job market and will benefit me directly as I prepare for applications, networking, and interviews.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-2" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🎯 2. Vision, Mission & Strategy Alignment</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="content-box">
+                        <h4>Personal Mission Connection:</h4>
+                        <p>This project supports my mission of growing both professionally and personally by demonstrating my ability to bridge technical knowledge with clear communication. It reflects my values of continuous learning, self-improvement, and preparing myself to contribute meaningfully in professional environments.</p>
+                        
+                        <h4>Vision Alignment:</h4>
+                        <p>Completing this portfolio moves me closer to my long-term vision of launching a career in business analysis. It positions me to transition from student and Help Desk roles into a professional path where I can analyze data, solve problems, and support decision-making at a higher level.</p>
+                        
+                        <h4>Strategic Goal Support:</h4>
+                        <p>This project advances my goals of building career readiness, strengthening my professional brand, and developing a portfolio of evidence that highlights my skills. It directly supports my strategy of preparing for graduation by having tangible materials ready for job applications, interviews, and networking opportunities.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-3" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">💼 3. Business Case & Justification</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="content-box">
+                        <h4>Professional Value:</h4>
+                        <p>This project will strengthen my career readiness by providing a professional portfolio that highlights my technical, analytical, and communication skills. It will enhance my resume, LinkedIn profile, and GitHub/personal website while also giving me tangible projects to showcase in interviews. Through Toastmasters and networking, I'll gain confidence and visibility with potential employers and industry professionals.</p>
+                        
+                        <h4>Personal Value:</h4>
+                        <p>On a personal level, this project will help me grow in discipline, problem solving, and communication. It will give me the satisfaction of seeing my work organized into a professional format that represents who I am and what I can contribute. It also builds confidence by turning my skills and experiences into something concrete and sharable.</p>
+                        
+                        <h4>Learning Outcomes:</h4>
+                        <p>I expect to learn how to present my work effectively through portfolio building, practice project management by breaking down tasks into milestones, and refine technical skills in SQL, Python, and possibly Tableau/Power BI. I will also gain experience in professional communication through Toastmasters, peer feedback, and stakeholder engagement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-4" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🔍 4. High-Level Scope</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="scope-grid">
+                        <div class="scope-card in-scope">
+                            <h4>✅ In Scope for Semester Project</h4>
+                            <ul>
+                                <li>LinkedIn profile optimization</li>
+                                <li>Resume refresh to align with BA career goals</li>
+                                <li>Elevator pitch video</li>
+                                <li>Toastmasters participation for communication skill enhancement</li>
+                                <li>GitHub/personal website setup to host portfolio</li>
+                                <li>Small technical project to show off</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="scope-card roadmap">
+                            <h4>🗺️ Roadmap Items (≤6 Months)</h4>
+                            <ul>
+                                <li>Tableau or Power BI visualization project</li>
+                                <li>Write a formal case study that highlights real/simulated business problems and solution</li>
+                                <li>Polish cover letter template</li>
+                                <li>Collect peer/mentor feedback for portfolio inclusion</li>
+                                <li>Expand GitHub/personal website with more projects</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="scope-card out-scope">
+                            <h4>❌ Out of Scope</h4>
+                            <ul>
+                                <li>Pursue long-term certifications</li>
+                                <li>Develop large scale business applications</li>
+                                <li>Create a YouTube channel or podcast</li>
+                                <li>Commercialize or monetize portfolio platform</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-5" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">👥 5. Stakeholder Register</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <table class="stakeholder-table">
+                        <thead>
+                            <tr>
+                                <th>Stakeholder</th>
+                                <th>Category</th>
+                                <th>Role/Interest</th>
+                                <th>Power</th>
+                                <th>Interest</th>
+                                <th>Engagement Strategy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Professor</td>
+                                <td>Internal</td>
+                                <td>[Their role and interest]</td>
+                                <td>High</td>
+                                <td>High</td>
+                                <td>Provide regular updates and deliverables.</td>
+                            </tr>
+                            <tr>
+                                <td>Future employer</td>
+                                <td>External</td>
+                                <td>[Their role and interest]</td>
+                                <td>High</td>
+                                <td>High</td>
+                                <td>Tailor portfolio to relevant job skills.</td>
+                            </tr>
+                            <tr>
+                                <td>Classmates</td>
+                                <td>Internal</td>
+                                <td>[Their role and interest]</td>
+                                <td>Low</td>
+                                <td>High</td>
+                                <td>Share drafts for review and provide feedback.</td>
+                            </tr>
+                            <tr>
+                                <td>Co-workers</td>
+                                <td>Internal</td>
+                                <td>[Their role and interest]</td>
+                                <td>Medium</td>
+                                <td>Medium</td>
+                                <td>Ask for advise on transferable workplace skills.</td>
+                            </tr>
+                            <tr>
+                                <td>Interview contacts</td>
+                                <td>External</td>
+                                <td>[Their role and interest]</td>
+                                <td>Medium</td>
+                                <td>High</td>
+                                <td>Seek feedback on portfolio relevance.</td>
+                            </tr>
+                            <tr>
+                                <td>Mentors</td>
+                                <td>Internal</td>
+                                <td>[Their role and interest]</td>
+                                <td>Medium</td>
+                                <td>High</td>
+                                <td>Ask for input on technical projects.</td>
+                            </tr>
+                            <tr>
+                                <td>Friends</td>
+                                <td>External</td>
+                                <td>[Their role and interest]</td>
+                                <td>Low</td>
+                                <td>Medium</td>
+                                <td>Keep updates for encouragement.</td>
+                            </tr>
+                            <tr>
+                                <td>Professional associations</td>
+                                <td>External</td>
+                                <td>[Their role and interest]</td>
+                                <td>Medium</td>
+                                <td>Low</td>
+                                <td>Reference certifications.</td>
+                            </tr>
+                            <tr>
+                                <td>Career services</td>
+                                <td>Internal</td>
+                                <td>[Their role and interest]</td>
+                                <td>Medium</td>
+                                <td>Medium</td>
+                                <td>Attend workshops and resume reviews.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="grid-placeholder">
+                        <h3>Stakeholder Power–Interest Grid</h3>
+                        <img src="Power_Interest_Grid.png" alt="Stakeholder Power–Interest Grid">
+                        <p>This grid illustrates stakeholder placement based on power and interest.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-6" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">📝 6. Deliverables & Definition of Done</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <table class="stakeholder-table">
+                        <thead>
+                            <tr>
+                                <th>Deliverable Name</th>
+                                <th>Type</th>
+                                <th>SMART Description</th>
+                                <th>Definition of Done</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>LinkedIn Profile Optimization</td>
+                                <td>Tangible</td>
+                                <td>Update LinkedIn profile with a professional headline, refined "About" section, and at least 10 relevant skills by Week 8 of the semester.</td>
+                                <td>Headline, About, and Skills section complete.<br>Profile reviewed by at least peer/mentor.<br>Profile shared in class discussion or feedback.</td>
+                            </tr>
+                            <tr>
+                                <td>Resume Refresh</td>
+                                <td>Tangible</td>
+                                <td>Revise resume to highlight BA career goals, include updated work/education, and align with job postings by Week 5.</td>
+                                <td>Resume formatted professionally on 1 page.<br>Peer/mentor review completed.<br>PDF ready for applications.</td>
+                            </tr>
+                            <tr>
+                                <td>Elevator Pitch Video</td>
+                                <td>Tangible</td>
+                                <td>Record a 30 to 60 second video summarizing skills, experience, and career goals by week 6.</td>
+                                <td>Video recorded and uploaded.<br>Peer/mentor review for clarity and delivery.<br>Meets time requirement.</td>
+                            </tr>
+                            <tr>
+                                <td>Toastmasters Participation</td>
+                                <td>Intangible</td>
+                                <td>Attend at least 3 Toastmasters meetings during the semester (1st and 3rd Wednesdays from 7 to 8 PM) to practice public speaking.</td>
+                                <td>Attendance logged (3+ sessions).<br>Reflection notes written for each session.<br>Evidence of improved delivery (peer/self-review).</td>
+                            </tr>
+                            <tr>
+                                <td>GitHub/Personal Website setup</td>
+                                <td>Tangible</td>
+                                <td>Create and polish a GitHub profile and simple portfolio website hosting at least 2 projects by Week 10.</td>
+                                <td>GitHub repo created and linked to website.<br>Website live and accessible.<br>At least 2 portfolio items posted.</td>
+                            </tr>
+                            <tr>
+                                <td>Small Technical Project (SQL/Python)</td>
+                                <td>Tangible</td>
+                                <td>Develop a mini SQL analysis or Python script that demonstrates technical skills, completed by Week 12.</td>
+                                <td>Code documented and uploaded to GitHub/portfolio.<br>At least one peer/mentor review for clarity.<br>Runs successfully without errors.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="section-7" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">💰 7. Budget Estimation</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <img src="Budget.png" alt="Budget Estimation">
+                </div>
+            </div>
+
+            <div id="section-8" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">📌 Additional Charter Components</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="content-box">
+                        <p>This charter will be expanded throughout the semester as we cover additional project management components including:</p>
+                        <ul>
+                            <li>Project Methodology Selection</li>
+                            <li>Deliverables & Definition of Done</li>
+                            <li>High-Level Timeline & Milestones</li>
+                            <li>Execution Plan Overview</li>
+                            <li>Risk Register</li>
+                            <li>Acceptance Criteria</li>
+                            <li>Project Manager Authority & Approvals</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="section-9" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">⚙️ Project Methodology</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="content-box">
+                        <h4>Hybrid – Iterative Approach</h4>
+                        <p>My requirements are clear (mostly) and could benefit from iterations. My resume, LinkedIn, elevator pitch video, and website can improve through feedback. Feedback is available through various sources like my peers, mentors, my professor, and classmates, making it a practical methodology for my project. I have structure through semester deadlines and adaptability through refinements. It also reflects how professional portfolios evolve in real-world BA roles through iterative drafts, reviews, and refinements.</p>
+                    </div>
+                    <img src="BA_Diagram.png" alt="Project Methodology Diagram">
+                </div>
+            </div>
+
+            <div id="section-10" class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <h2 class="section-title">🛠️ Project Tool Selection</h2>
+                    <svg class="toggle-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                </div>
+                <div class="section-content">
+                    <div class="content-box">
+                        <h4>Asana</h4>
+                        <p>I decided to go with Asana because it's the tool I have the most experience with since we use it at my job. Additionally, I believe it best supports my hybrid iterative methodology since it allows me to set up clear deliverables with timelines while still supporting iterative improvements through subtasks, comments, and feedback loops.</p>
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Timeline view has a Gantt like display for deliverables and dependencies across 12 weeks.</li>
+                            <li>Sections and phases can separate Plan, Execute, and Deliver phases.</li>
+                            <li>Subtasks and comments are perfect for iteration cycles and mentor/peer feedback.</li>
+                            <li>Milestones and deadlines keep me accountable at key points in my project.</li>
+                        </ul>
+                        <p>Asana has a free tier that supports task assignments, subtasks, boards, and basic timelines. There is a premium version for more reporting features, but the free version is plentiful enough for a solo project like mine.</p>
+                    </div>
+                    
+                    <h4 style="color: #2c3e50; margin: 30px 0 20px 0; font-size: 18px; font-weight: 600;">Asana Screenshots</h4>
+                    <img src="Asana1.png" alt="Asana Screenshot 1">
+                    <img src="Asana2.png" alt="Asana Screenshot 2">
+                    <img src="Asana3.png" alt="Asana Screenshot 3">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleSection(header) {
+            const section = header.parentElement;
+            section.classList.toggle('collapsed');
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                event.target.classList.add('active');
+            }
+        }
+
+        // Intersection Observer for active navigation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    document.querySelectorAll('.nav-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    const activeNav = document.querySelector(`[onclick="scrollToSection('${id}')"]`);
+                    if (activeNav) {
+                        activeNav.classList.add('active');
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+
+        // Observe all sections
+        document.querySelectorAll('[id^="section-"], #student-info').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Collapse all sections by default except the first one
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach((section, index) => {
+                if (index > 0) {
+                    section.classList.add('collapsed');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
